@@ -55,4 +55,19 @@ export class ProfileController {
   getRegistrationStatus(@CurrentUser() user: TokenPayload) {
     return this.profileService.getRegistrationStatus(user.id);
   }
+
+  @Put('pathway')
+  @ApiOperation({ summary: 'Update user ABRA pathway (explorer | storyteller | host | member)' })
+  updatePathway(@CurrentUser() user: TokenPayload, @Body() body: { pathway: 'explorer' | 'storyteller' | 'host' | 'member' }) {
+    return this.profileService.updatePathway(user.id, body?.pathway);
+  }
+
+  @Put('host')
+  @ApiOperation({ summary: 'Update Roadside Host / Guide details' })
+  updateHostDetails(
+    @CurrentUser() user: TokenPayload,
+    @Body() body: { city?: string; country?: string; capabilities?: string[]; availabilityNotes?: string },
+  ) {
+    return this.profileService.updateHostDetails(user.id, body);
+  }
 }

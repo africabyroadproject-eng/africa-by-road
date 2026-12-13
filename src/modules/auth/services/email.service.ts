@@ -219,6 +219,20 @@ export class EmailService {
     }
   }
 
+  public async sendNotificationEmail(to: string, subject: string, html: string, text: string): Promise<boolean> {
+    try {
+      if (!this.isConfigured()) {
+        this.logger.log(`Notification email skipped because email provider (${this.provider}) is not configured`);
+        return true;
+      }
+      await this.sendEmail({ to, subject, html, text });
+      return true;
+    } catch (error) {
+      this.logger.error('Error sending notification email:', error as Error);
+      return false;
+    }
+  }
+
   private async sendEmail(options: EmailOptions): Promise<void> {
     if (this.provider === 'smtp' && this.transporter) {
       await this.transporter.sendMail({

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEmail, IsIn, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class RegisterDto {
   @ApiProperty()
@@ -36,4 +36,9 @@ export class RegisterDto {
   @IsString()
   @MaxLength(100)
   nationality?: string;
+
+  @ApiPropertyOptional({ enum: ['explorer', 'storyteller', 'host', 'member'] })
+  @IsOptional()
+  @IsIn(['explorer', 'storyteller', 'host', 'member'])
+  pathway?: 'explorer' | 'storyteller' | 'host' | 'member';
 }

@@ -19,6 +19,7 @@ export interface AuthResult {
     firstName: string;
     lastName: string;
     role: string;
+    pathway: string;
     isEmailVerified: boolean;
   };
 }
@@ -69,6 +70,7 @@ export class AuthService {
       firstName: tourist.firstName,
       lastName: tourist.lastName,
       role: tourist.role,
+      pathway: tourist.pathway || 'member',
       isEmailVerified: tourist.isEmailVerified,
     };
   }
@@ -122,6 +124,7 @@ export class AuthService {
       email,
       password: hashedPassword,
       role: 'tourist',
+      pathway: dto.pathway || 'member',
       isEmailVerified: false,
       emailOtpCode: hashSecret(otpCode),
       emailOtpExpires: otpExpires,

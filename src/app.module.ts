@@ -20,6 +20,7 @@ import { CommunityModule } from './modules/community/community.module';
 import { GiveawayModule } from './modules/giveaway/giveaway.module';
 import { VoteModule } from './modules/vote/vote.module';
 import { PaymentsModule } from './modules/payments/payments.module';
+import { AbraModule } from './modules/abra/abra.module';
 
 @Module({
   imports: [
@@ -61,6 +62,7 @@ import { PaymentsModule } from './modules/payments/payments.module';
     GiveawayModule,
     VoteModule,
     PaymentsModule,
+    AbraModule,
     MongooseModule.forFeature([
       { name: AuditLog.name, schema: AuditLogSchema },
     ]),

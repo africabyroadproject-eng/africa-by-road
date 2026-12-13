@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { IDocumentUpload, Tourist, TouristDocument } from '../auth/schemas/tourist.schema';
@@ -54,6 +54,8 @@ export class ProfileService {
         proofOfAddress: this.formatDocumentInfo(user.proofOfAddress),
         medicalRecords: this.formatDocumentInfo(user.medicalRecords),
         isPaid: user.isPaid,
+        pathway: user.pathway || 'member',
+        hostDetails: user.hostDetails || null,
         registrationStatus: user.registrationStatus,
         qualificationStep: user.qualificationStep || 1,
         completedSteps: user.completedSteps || [],
@@ -206,5 +208,34 @@ export class ProfileService {
   private calculateProgress(user: TouristDocument): number {
     const total = REQUIRED_REGISTRATION_FIELDS.length + 1;
     return Math.round(((total - getMissingRegistrationFields(user).length) / total) * 100);
+  }
+
+  async updatePathway(
+    touristId: string,
+    pathway: 'explorer' | 'storyteller' | 'host' | 'member',
+  ) {
+    if (!['explorer', 'storyteller', 'host', 'member'].includes(pathway)) {
+      throw new BadRequestException('Invalid pathway');
+    }
+    const user = await this.getUserOrThrow(touristId);
+    user.pathway = pathway;
+    await user.save();
+    return { message: 'Pathway updated', pathway: user.pathway };
+  }
+
+  async updateHostDetails(
+    touristId: string,
+    body: { city?: string; country?: string; capabilities?: string[]; availabilityNotes?: string },
+  ) {
+    const user = await this.getUserOrThrow(touristId);
+    user.hostDetails = {
+      city: body.city?.trim() || '',
+      country: body.country?.trim() || '',
+      capabilities: Array.isArray(body.capabilities) ? body.capabilities.map((c) => String(c).trim()).filter(Boolean) : [],
+      availabilityNotes: body.availabilityNotes?.trim() || '',
+      updatedAt: new Date(),
+    };
+    await user.save();
+    return { message: 'Host details updated', hostDetails: user.hostDetails };
   }
 }

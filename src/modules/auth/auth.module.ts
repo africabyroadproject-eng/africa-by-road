@@ -30,6 +30,6 @@ import { Tourist, TouristSchema } from './schemas/tourist.schema';
   ],
   controllers: [AuthController],
   providers: [AuthService, EmailService, GoogleAuthService, JwtStrategy],
-  exports: [MongooseModule, AuthService],
+  exports: [MongooseModule, AuthService, EmailService],
 })
 export class AuthModule {}

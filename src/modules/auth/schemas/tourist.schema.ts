@@ -19,6 +19,16 @@ export interface ISocialMedia {
   youtube?: string;
 }
 
+export type OnboardingPathway = 'explorer' | 'storyteller' | 'host' | 'member';
+
+export interface IHostDetails {
+  city?: string;
+  country?: string;
+  capabilities?: string[];
+  availabilityNotes?: string;
+  updatedAt?: Date;
+}
+
 @Schema({ timestamps: true })
 export class Tourist {
   @Prop({ required: true, unique: true, trim: true, lowercase: true })
@@ -56,6 +66,12 @@ export class Tourist {
 
   @Prop({ type: String, default: 'tourist', enum: ['tourist'] })
   role: 'tourist';
+
+  @Prop({ type: String, default: 'member', enum: ['explorer', 'storyteller', 'host', 'member'] })
+  pathway: OnboardingPathway;
+
+  @Prop({ type: Object })
+  hostDetails?: IHostDetails;
 
   @Prop({ default: false })
   isEmailVerified: boolean;

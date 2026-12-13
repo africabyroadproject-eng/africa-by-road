@@ -809,6 +809,46 @@
         ]
       }
     },
+    "/api/app/check-in/status": {
+      "get": {
+        "operationId": "DashboardController_getCheckInStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get daily check-in status and streak for current user",
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/api/app/check-in": {
+      "post": {
+        "operationId": "DashboardController_checkIn",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Record daily check-in for current user",
+        "tags": [
+          "App"
+        ]
+      }
+    },
     "/api/public/landing-page": {
       "get": {
         "operationId": "PublicController_getLandingPage",
@@ -1844,6 +1884,21 @@
           }
         },
         "summary": "Top 6 contestants by votes (public)",
+        "tags": [
+          "Vote"
+        ]
+      }
+    },
+    "/api/vote/stats": {
+      "get": {
+        "operationId": "VoteController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Public platform voting and expedition stats",
         "tags": [
           "Vote"
         ]
